@@ -1,3 +1,4 @@
+
 streamlit
 openai-whisper
 ffmpeg-python
@@ -7,4 +8,15 @@ numpy
 moviepy
 torch
 torchvision
+
+streamlit
+openai-whisper
+ffmpeg-python
+streamlit-lottie
+requests
+numpy
+moviepy
+torch
+torchvision
+
 torchaudio
