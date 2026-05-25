@@ -1,317 +1,184 @@
+# 🎬 Auto Subtitled Video Generator
 
-# Automated Video Subtitle Generator
-
-AI-powered video subtitle generator using Python, Streamlit, Whisper, and FFmpeg.
-
----
-
-# Features
-
-- Upload video files
-- Extract audio from videos
-- Automatically generate subtitles
-- Generate `.srt` and `.vtt` subtitle files
-- Embed subtitles into videos
-- Simple Streamlit-based user interface
+A Streamlit web application that automatically generates subtitles for videos using OpenAI Whisper speech recognition and FFmpeg.
 
 ---
 
-# Technologies Used
+## ✨ Features
 
-- Python
-- Streamlit
-- OpenAI Whisper
-- FFmpeg
-- NumPy
-- MoviePy
+* Upload video files and generate subtitles automatically
+* Supports:
+
+  * Transcribe mode (original language)
+  * Translate mode (translate subtitles to English)
+* Download subtitles as:
+
+  * `.srt`
+  * `.vtt`
+  * `.txt`
+* Generate final video with burned-in subtitles
+* Supports multiple Whisper models:
+
+  * tiny
+  * base
+  * small
+  * medium
+  * large
 
 ---
 
-# Project Workflow
+## 🗂️ Project Structure
 
-1. Upload video file
-2. Extract audio using FFmpeg
-3. Convert speech to text using Whisper
-4. Generate subtitle files
-5. Merge subtitles with video
-6. Download subtitled video
-
----
-
-# Project Structure
-
-```text
+```text id="2n0qee"
 Auto-Subtitled-Video-Generator-master/
 │
-├── pages/
-│   ├── 02_📼_Upload_Video_File.py
-│   └── local/
-│
+├── Upload_Video.py
 ├── utils.py
+├── cli.py
 ├── requirements.txt
 ├── README.md
+├── LICENSE
 ├── .gitignore
 │
-└── venv/   (ignored)
-```
-
----
-
-# Installation
-
-## 1. Clone Repository
-
-```bash
-git clone <your-github-repository-link>
-cd Auto-Subtitled-Video-Generator-master
-```
-
----
-
-## 2. Create Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-Activate virtual environment:
-
-### Windows
-
-```bash
-venv\Scripts\activate
-```
-
----
-
-## 3. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-# FFmpeg Installation
-
-This project requires FFmpeg.
-
-Download FFmpeg from:
-
-https://www.gyan.dev/ffmpeg/builds/
-
-After installation:
-
-1. Extract FFmpeg
-2. Copy the FFmpeg `bin` folder path
-3. Add it to Windows Environment Variables PATH
-
-Verify installation:
-
-```bash
-ffmpeg --version
-```
-
----
-
-# Run Application
-
-Run the Streamlit application using:
-
-```bash
-streamlit run "pages/02_📼_Upload_Video_File.py"
-```
-
----
-
-# Supported Formats
-
-- MP4
-- AVI
-- MOV
-- MKV
-
----
-
-# Output Files
-
-The application generates:
-
-- transcript.txt
-- transcript.srt
-- transcript.vtt
-- subtitled video (.mp4)
-
----
-
-# Notes
-
-- Whisper base model is recommended for faster processing.
-- Large Whisper models provide higher accuracy but slower performance.
-- FFmpeg must be installed separately.
-
----
-
-# Author
-
-Developed using Python, Streamlit, Whisper AI, and FFmpeg.
-=======
-This is my first Git Repository
-
-# Automated Video Subtitle Generator
-
-AI-powered video subtitle generator using Python, Streamlit, Whisper, and FFmpeg.
-
----
-
-# Features
-
-- Upload video files
-- Extract audio from videos
-- Automatically generate subtitles
-- Generate `.srt` and `.vtt` subtitle files
-- Embed subtitles into videos
-- Simple Streamlit-based user interface
-
----
-
-# Technologies Used
-
-- Python
-- Streamlit
-- OpenAI Whisper
-- FFmpeg
-- NumPy
-- MoviePy
-
----
-
-# Project Workflow
-
-1. Upload video file
-2. Extract audio using FFmpeg
-3. Convert speech to text using Whisper
-4. Generate subtitle files
-5. Merge subtitles with video
-6. Download subtitled video
-
----
-
-# Project Structure
-
-```text
-Auto-Subtitled-Video-Generator-master/
-│
 ├── pages/
+│   ├── __init__.py
 │   ├── Upload_Video.py
-│   └── local/
+│   │
+│   ├── local/
+│   │   └── output/
+│   │       └── .gitkeep
+│   │
+│   ├── local_audio/
+│   │   └── output/
+│   │       └── .gitkeep
+│   │
+│   └── local_transcript/
+│       └── output/
+│           └── .gitkeep
 │
-├── utils.py
-├── requirements.txt
-├── README.md
-├── .gitignore
+├── local_youtube/
+│   └── output/
+│       └── .gitkeep
 │
-└── venv/   (ignored)
+└── venv/   (ignored by git)
 ```
 
 ---
 
-# Installation
+## 🛠️ Tech Stack
 
-## 1. Clone Repository
-
-```bash
-git clone <your-github-repository-link>
-cd Auto-Subtitled-Video-Generator-master
-```
+| Tool           | Purpose                    |
+| -------------- | -------------------------- |
+| Streamlit      | Web application frontend   |
+| OpenAI Whisper | AI speech recognition      |
+| FFmpeg         | Audio and video processing |
+| Python         | Core programming language  |
+| MoviePy        | Video editing              |
+| NumPy          | Numerical operations       |
 
 ---
 
-## 2. Create Virtual Environment
+## ⚙️ Setup & Installation
+
+### 1. Clone Repository
 
 ```bash
+git clone https://github.com/rohanht-dev/automated-video-subtitle-generator.git
+cd automated-video-subtitle-generator
+```
+
+### 2. Create Virtual Environment
+
+```powershell
 python -m venv venv
 ```
 
-Activate virtual environment:
+### 3. Activate Virtual Environment
 
-### Windows
-
-```bash
-venv\Scripts\activate
+```powershell
+venv\Scripts\Activate.ps1
 ```
 
----
-
-## 3. Install Dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
-# FFmpeg Installation
-
-This project requires FFmpeg.
-
-Download FFmpeg from:
-
-https://www.gyan.dev/ffmpeg/builds/
-
-After installation:
-
-1. Extract FFmpeg
-2. Copy the FFmpeg `bin` folder path
-3. Add it to Windows Environment Variables PATH
-
-Verify installation:
+### 5. Run the Application
 
 ```bash
-ffmpeg --version
+streamlit run Upload_Video.py
+```
+
+Open browser:
+
+```text id="8h3o8q"
+http://localhost:8501
 ```
 
 ---
 
-# Run Application
+## 📋 How to Use
 
-Run the Streamlit application using:
+1. Run the Streamlit application
+2. Select Whisper model size
+3. Upload video file
+4. Choose:
 
-```bash
-streamlit run "pages/Upload_Video_File.py"
+   * Transcribe
+   * Translate
+5. Generate subtitles
+6. Download subtitle files or final video
+
+---
+
+## 📦 Requirements
+
+* Python 3.8+
+* FFmpeg installed on system
+* Internet connection for Whisper model download
+* GPU recommended for larger models
+
+---
+
+## 🔄 Workflow
+
+```text id="m1nttr"
+Video Upload
+      ↓
+Audio Extraction using FFmpeg
+      ↓
+Speech Recognition using Whisper
+      ↓
+Subtitle Generation
+      ↓
+Export as SRT / VTT / TXT / Final Video
 ```
 
 ---
 
-# Supported Formats
+## ⚠️ Important Notes
 
-- MP4
-- AVI
-- MOV
-- MKV
-
----
-
-# Output Files
-
-The application generates:
-
-- transcript.txt
-- transcript.srt
-- transcript.vtt
-- subtitled video (.mp4)
+* `venv/` is ignored using `.gitignore`
+* Runtime generated files are excluded from GitHub
+* `.gitkeep` files preserve empty folders in Git
 
 ---
 
-# Notes
+## 🚀 Future Improvements
 
-- Whisper base model is recommended for faster processing.
-- Large Whisper models provide higher accuracy but slower performance.
-- FFmpeg must be installed separately.
+* YouTube URL subtitle generation
+* Multi-language subtitle export
+* Subtitle editor inside UI
+* Cloud deployment
+* Faster GPU inference
 
 ---
 
-# Author
+## 🙏 Credits
 
-Developed using Python, Streamlit, Whisper AI, and FFmpeg.
+Inspired by open-source subtitle generation projects using OpenAI Whisper and Streamlit.
 
+Developed and maintained by:
+[rohanht-dev](https://github.com/rohanht-dev)
