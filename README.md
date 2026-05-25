@@ -43,7 +43,7 @@ AI-powered video subtitle generator using Python, Streamlit, Whisper, and FFmpeg
 Auto-Subtitled-Video-Generator-master/
 │
 ├── pages/
-│   ├── 02_📼_Upload_Video_File.py
+│   ├── Upload_Video.py
 │   └── local/
 │
 ├── utils.py
@@ -118,7 +118,7 @@ ffmpeg --version
 Run the Streamlit application using:
 
 ```bash
-streamlit run "pages/02_📼_Upload_Video_File.py"
+streamlit run "pages/Upload_Video_File.py"
 ```
 
 ---
