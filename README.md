@@ -1,3 +1,5 @@
+This is my first Git Repository
+
 # Automated Video Subtitle Generator
 
 AI-powered video subtitle generator using Python, Streamlit, Whisper, and FFmpeg.
